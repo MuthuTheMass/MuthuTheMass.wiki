@@ -1,0 +1,59 @@
+# CRUD API with Cosmos DB using Domain-Driven Design (DDD)
+
+This project is a sample CRUD API built with ASP.NET Core 8 and Azure Cosmos DB. The application is structured using Domain-Driven Design (DDD) principles for better separation of concerns, maintainability, and scalability. It demonstrates how to interact with Cosmos DB and perform CRUD operations using a well-organized codebase.
+
+## Project Structure
+
+The application is divided into several layers to adhere to the principles of Domain-Driven Design (DDD). Here's an overview of the folder structure:
+
+```
+CrudApiWithCosmos/
+│
+├── src/
+│   ├── CrudApiWithCosmos.Domain/   (Domain layer)
+│   │   ├── Entities/
+│   │   │   └── Product.cs
+│   │   ├── Interfaces/
+│   │   │   └── IProductRepository.cs
+│   │   ├── Services/
+│   │   │   └── IProductService.cs
+│   │   └── ValueObjects/
+│   │       └── Price.cs
+│   │
+│   ├── CrudApiWithCosmos.Application/ (Application Layer)
+│   │   ├── Services/
+│   │   │   └── ProductService.cs
+│   │   └── Dtos/
+│   │       └── ProductDto.cs
+│   │
+│   ├── CrudApiWithCosmos.Infrastructure/ (Infrastructure Layer)
+│   │   ├── Repositories/
+│   │   │   └── ProductRepository.cs
+│   │   ├── CosmosDbService.cs
+│   │   └── CosmosDbContext.cs
+│   │
+│   ├── CrudApiWithCosmos.Api/  (API Layer)
+│   │   └── Controllers/
+│   │       └── ProductsController.cs
+│   └── CrudApiWithCosmos.sln
+```
+
+
+### Layer Breakdown
+
+1. **Domain Layer**: 
+   - Contains the business logic and core domain models.
+   - Includes entities (`Product`), value objects (`Price`), and interfaces for repositories (`IProductRepository`).
+
+2. **Application Layer**: 
+   - Contains services (use cases) that orchestrate the domain logic.
+   - The `ProductService` handles the core logic related to products, while the DTOs (Data Transfer Objects) are used to transfer data between the layers.
+
+3. **Infrastructure Layer**: 
+   - Implements the repository pattern to interact with the Cosmos DB.
+   - The `ProductRepository` implements the `IProductRepository` interface and performs CRUD operations with Cosmos DB.
+
+4. **API Layer**:
+   - Contains the ASP.NET Core API controllers which handle HTTP requests and interact with the application services.
+
+
