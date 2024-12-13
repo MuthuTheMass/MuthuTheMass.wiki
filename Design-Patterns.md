@@ -7,35 +7,39 @@ This project is a sample CRUD API built with ASP.NET Core 8 and Azure Cosmos DB.
 The application is divided into several layers to adhere to the principles of Domain-Driven Design (DDD). Here's an overview of the folder structure:
 
 ```
-CrudApiWithCosmos/
+CarParkingSystem/
 │
 ├── src/
-│   ├── CrudApiWithCosmos.Domain/   (Domain layer)
+│   ├── CarParkingSystem.Domain/   (Domain Layer)
 │   │   ├── Entities/
-│   │   │   └── Product.cs
+│   │   │   ├── Car.cs
+│   │   │   ├── ParkingSlot.cs
+│   │   │   └── Reservation.cs
+│   │   ├── ValueObjects/
+│   │   │   └── CarSize.cs
 │   │   ├── Interfaces/
-│   │   │   └── IProductRepository.cs
-│   │   ├── Services/
-│   │   │   └── IProductService.cs
-│   │   └── ValueObjects/
-│   │       └── Price.cs
+│   │   │   ├── IParkingSlotRepository.cs
+│   │   │   └── IReservationRepository.cs
+│   │   └── Services/
+│   │       └── IParkingService.cs
 │   │
-│   ├── CrudApiWithCosmos.Application/ (Application Layer)
+│   ├── CarParkingSystem.Application/ (Application Layer)
 │   │   ├── Services/
-│   │   │   └── ProductService.cs
+│   │   │   └── ParkingService.cs
 │   │   └── Dtos/
-│   │       └── ProductDto.cs
+│   │       └── ParkingSlotDto.cs
 │   │
-│   ├── CrudApiWithCosmos.Infrastructure/ (Infrastructure Layer)
+│   ├── CarParkingSystem.Infrastructure/ (Infrastructure Layer)
 │   │   ├── Repositories/
-│   │   │   └── ProductRepository.cs
-│   │   ├── CosmosDbService.cs
-│   │   └── CosmosDbContext.cs
+│   │   │   ├── ParkingSlotRepository.cs
+│   │   │   └── ReservationRepository.cs
+│   │   └── ParkingLotDbContext.cs
 │   │
-│   ├── CrudApiWithCosmos.Api/  (API Layer)
+│   ├── CarParkingSystem.Api/  (API Layer)
 │   │   └── Controllers/
-│   │       └── ProductsController.cs
-│   └── CrudApiWithCosmos.sln
+│   │       └── ParkingController.cs
+│   └── CarParkingSystem.sln
+
 ```
 
 
