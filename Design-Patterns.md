@@ -60,4 +60,35 @@ CarParkingSystem/
 4. **API Layer**:
    - Contains the ASP.NET Core API controllers which handle HTTP requests and interact with the application services.
 
-
+Antoher reference for the DTO's -> never mind
+```MyApp/
+├── Domain/
+│   ├── Entities/
+│   │   └── Product.cs
+│   ├── ValueObjects/
+│   │   └── Price.cs
+│   └── Repositories/
+│       └── IProductRepository.cs
+│
+├── Application/
+│   ├── Services/
+│   │   └── ProductService.cs
+│   ├── Dtos/                       <-- DTOs are placed here
+│   │   ├── ProductDto.cs
+│   │   └── CreateProductDto.cs
+│   ├── Interfaces/
+│   │   └── IProductService.cs
+│   └── Mappings/                    <-- Optionally, mappings from domain to DTO
+│       └── ProductMapper.cs
+│
+├── Infrastructure/
+│   ├── Repositories/
+│   │   └── ProductRepository.cs
+│   └── Data/
+│       └── CosmosDbContext.cs
+│
+├── API/
+│   ├── Controllers/
+│   │   └── ProductController.cs
+│   └── Program.cs
+```
